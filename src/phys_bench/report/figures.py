@@ -192,10 +192,11 @@ def generate_p3_figures(
         de = [r.get("delta_energy_ev", r["energy_ev"]) for r in sc]
         axes[2].plot(xs, de, marker="o", linewidth=2.0, label=lbl, color=col)
     axes[2].axvline(1.0, color="#64748b", linestyle="--", linewidth=0.9)
+    axes[2].set_ylim(-2.2, 16.5)
     axes[2].set_xlabel("Uniform Coordinate Scale α (r / r_eq)")
     axes[2].set_ylabel("Predicted ΔE(α) - E(1.0) (eV)")
     axes[2].set_title("Geometric Compression / Stretch Extrapolation", pad=10)
-    axes[2].legend(frameon=False, fontsize=7.8, loc="upper right")
+    axes[2].legend(frameon=False, fontsize=7.8, loc="upper center")
     axes[2].grid(alpha=0.25)
 
     fig.tight_layout()
@@ -262,7 +263,7 @@ def generate_p3_figures(
     axes[1, 1].set_xlabel("Training Epoch")
     axes[1, 1].set_ylabel("Normalized PDE Residual MSE (log)")
     axes[1, 1].set_title("PDE Residual Convergence & Boundary Consistency", pad=8)
-    axes[1, 1].legend(frameon=False, fontsize=8.2, loc="upper right")
+    axes[1, 1].legend(frameon=False, fontsize=8.2, loc="center right")
     axes[1, 1].grid(alpha=0.25, which="both")
 
     fig.tight_layout()
@@ -352,34 +353,59 @@ def generate_p3_figures(
     axes[1, 0].legend(frameon=False, fontsize=8.2, loc="upper left")
     axes[1, 0].grid(alpha=0.25)
 
-    # Bottom-Right: Numerical Precision Drift vs FP32 Eager (Log Scale)
+    # Bottom-Right: Numerical Precision Drift vs FP32 Eager (Log Scale, truthful status handling)
     drift_modes = [m for m in ("bf16_amp_eager", "fp32_compile", "bf16_amp_compile") if m in mlip_g["modes"]]
     if drift_modes:
         b_mid = str(bs_m[min(2, len(bs_m) - 1)])
-        bp_mid = str(bs_p[min(2, len(bs_p) - 1)])
+        bp_last = str(bs_p[-1])
         d_mlip = [
-            max(mlip_g["models"]["conservative_autograd"][b_mid].get(m, {}).get("force_drift_mae_mev_ang", 0.0), 1e-6)
+            mlip_g["models"]["conservative_autograd"][b_mid].get(m, {}).get("force_drift_mae_mev_ang", None)
             for m in drift_modes
         ]
-        d_pinn = [
-            max(pinn_g["workloads"]["laplacian_pde_residual"][bp_mid].get(m, {}).get("numeric_drift_rel_pct", 0.0), 1e-6)
+        d_pinn_fwd = [
+            pinn_g["workloads"]["field_forward"][bp_last].get(m, {}).get("numeric_drift_rel_pct", None)
+            for m in drift_modes
+        ]
+        d_pinn_lap = [
+            (
+                pinn_g["workloads"]["laplacian_pde_residual"][bp_last][m].get("numeric_drift_rel_pct", None)
+                if pinn_g["workloads"]["laplacian_pde_residual"][bp_last].get(m, {}).get("status") == "ok"
+                else None
+            )
             for m in drift_modes
         ]
         xd = np.arange(len(drift_modes))
-        b_dm = axes[1, 1].bar(xd - 0.18, d_mlip, width=0.34, label="MLIP Force Drift (meV/Å)", color="#2563eb")
-        b_dp = axes[1, 1].bar(xd + 0.18, d_pinn, width=0.34, label="PINN Laplacian Rel Drift (%)", color="#dc2626")
+        w3 = 0.25
+        y_mlip = [max(v, 1e-5) if v is not None else 0.0 for v in d_mlip]
+        y_pfwd = [max(v, 1e-5) if v is not None else 0.0 for v in d_pinn_fwd]
+        y_plap = [max(v, 1e-5) if v is not None else 0.0 for v in d_pinn_lap]
+
+        b_dm = axes[1, 1].bar(xd - w3, y_mlip, width=w3, label="MLIP Force Drift (meV/Å)", color="#2563eb")
+        b_df = axes[1, 1].bar(xd, y_pfwd, width=w3, label="PINN Field u Rel Drift (%)", color="#0d9488")
+        b_dl = axes[1, 1].bar(xd + w3, y_plap, width=w3, label="PINN ∇²u Rel Drift (%)", color="#dc2626")
+
         axes[1, 1].set_yscale("log")
-        axes[1, 1].set_ylim(1e-6, max(max(d_mlip), max(d_pinn)) * 10.0)
+        axes[1, 1].set_ylim(1e-5, 1e2)
         axes[1, 1].set_xticks(xd)
         axes[1, 1].set_xticklabels([mode_styles[m][0].replace(" ", "\n") for m in drift_modes], fontsize=8.5)
         axes[1, 1].set_ylabel("Numerical Drift vs FP32 Eager (log)")
         axes[1, 1].set_title("Precision-Speed Trade-Off: Numerical Drift Audit", pad=8)
-        axes[1, 1].legend(frameon=False, fontsize=8.2, loc="upper right")
+        axes[1, 1].legend(frameon=False, fontsize=7.8, loc="upper center", ncol=2)
         axes[1, 1].grid(axis="y", alpha=0.25, which="both")
-        for b, v in zip(b_dm, d_mlip):
-            axes[1, 1].text(b.get_x() + b.get_width() / 2, v * 1.25, f"{v:.1e}" if v < 0.01 else f"{v:.2f}", ha="center", va="bottom", fontsize=7.5)
-        for b, v in zip(b_dp, d_pinn):
-            axes[1, 1].text(b.get_x() + b.get_width() / 2, v * 1.25, f"{v:.1e}" if v < 0.01 else f"{v:.2f}%", ha="center", va="bottom", fontsize=7.5)
+
+        for b, raw_v in zip(b_dm, d_mlip):
+            if raw_v is not None:
+                lbl = f"{raw_v:.1e}" if raw_v < 0.01 else f"{raw_v:.2f}"
+                axes[1, 1].text(b.get_x() + b.get_width() / 2, max(raw_v, 1e-5) * 1.25, lbl, ha="center", va="bottom", fontsize=7.3)
+        for b, raw_v in zip(b_df, d_pinn_fwd):
+            if raw_v is not None:
+                lbl = "0.0%" if raw_v == 0.0 else f"{raw_v:.2f}%"
+                axes[1, 1].text(b.get_x() + b.get_width() / 2, max(raw_v, 1e-5) * 1.25, lbl, ha="center", va="bottom", fontsize=7.3)
+        for b, raw_v in zip(b_dl, d_pinn_lap):
+            if raw_v is not None:
+                axes[1, 1].text(b.get_x() + b.get_width() / 2, max(raw_v, 1e-5) * 1.25, f"{raw_v:.2f}%", ha="center", va="bottom", fontsize=7.3)
+            else:
+                axes[1, 1].text(b.get_x() + b.get_width() / 2, 2.5e-5, "N/A\n(2nd-bwd)", ha="center", va="bottom", fontsize=6.6, color="#991b1b")
     else:
         axes[1, 1].text(0.5, 0.5, "CUDA BF16 / compile drift\nmeasured on GPU run", ha="center", va="center")
         axes[1, 1].axis("off")

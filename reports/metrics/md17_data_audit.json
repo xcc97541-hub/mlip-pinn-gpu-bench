@@ -1,0 +1,153 @@
+{
+  "uracil": {
+    "molecule": "uracil",
+    "npz_file": "md17_uracil.npz",
+    "file_size_mb": 69.88,
+    "n_total_frames": 133770,
+    "n_atoms": 12,
+    "atomic_numbers": [
+      6,
+      6,
+      7,
+      6,
+      7,
+      6,
+      8,
+      8,
+      1,
+      1,
+      1,
+      1
+    ],
+    "e_ref_ev": -11279.401692,
+    "quantiles_shifted_mev": {
+      "p80_id_upper": 247.7,
+      "p95_mild_upper": 463.44,
+      "p99_extreme_lower": 668.42
+    },
+    "splits": {
+      "train_full": {
+        "n": 3000,
+        "e_mean_mev": -0.0,
+        "e_std_mev": 141.49,
+        "e_max_mev": 247.7,
+        "force_rms_ev_ang": 1.2463
+      },
+      "train_low_data": {
+        "n": 200,
+        "e_mean_mev": -9.55,
+        "e_std_mev": 153.86,
+        "e_max_mev": 246.79,
+        "force_rms_ev_ang": 1.2487
+      },
+      "val": {
+        "n": 500,
+        "e_mean_mev": -0.26,
+        "e_std_mev": 140.57,
+        "e_max_mev": 247.56,
+        "force_rms_ev_ang": 1.2536
+      },
+      "test_id": {
+        "n": 500,
+        "e_mean_mev": -5.38,
+        "e_std_mev": 147.79,
+        "e_max_mev": 246.11,
+        "force_rms_ev_ang": 1.2434
+      },
+      "test_ood_mild": {
+        "n": 500,
+        "e_mean_mev": 336.25,
+        "e_std_mev": 59.05,
+        "e_max_mev": 463.26,
+        "force_rms_ev_ang": 1.4671
+      },
+      "test_ood_extreme": {
+        "n": 200,
+        "e_mean_mev": 762.18,
+        "e_std_mev": 102.0,
+        "e_max_mev": 1163.7,
+        "force_rms_ev_ang": 1.685
+      }
+    }
+  },
+  "aspirin": {
+    "molecule": "aspirin",
+    "npz_file": "md17_aspirin.npz",
+    "file_size_mb": 193.02,
+    "n_total_frames": 211762,
+    "n_atoms": 21,
+    "atomic_numbers": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      8,
+      8,
+      8,
+      6,
+      6,
+      8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "e_ref_ev": -17637.892359,
+    "quantiles_shifted_mev": {
+      "p80_id_upper": 300.91,
+      "p95_mild_upper": 536.66,
+      "p99_extreme_lower": 759.06
+    },
+    "splits": {
+      "train_full": {
+        "n": 2000,
+        "e_mean_mev": -0.0,
+        "e_std_mev": 185.96,
+        "e_max_mev": 300.89,
+        "force_rms_ev_ang": 1.175
+      },
+      "train_low_data": {
+        "n": 200,
+        "e_mean_mev": 0.65,
+        "e_std_mev": 182.42,
+        "e_max_mev": 298.49,
+        "force_rms_ev_ang": 1.1678
+      },
+      "val": {
+        "n": 400,
+        "e_mean_mev": 3.64,
+        "e_std_mev": 192.93,
+        "e_max_mev": 300.46,
+        "force_rms_ev_ang": 1.1635
+      },
+      "test_id": {
+        "n": 1000,
+        "e_mean_mev": -0.58,
+        "e_std_mev": 181.74,
+        "e_max_mev": 300.74,
+        "force_rms_ev_ang": 1.1648
+      },
+      "test_ood_mild": {
+        "n": 1000,
+        "e_mean_mev": 398.89,
+        "e_std_mev": 64.11,
+        "e_max_mev": 536.3,
+        "force_rms_ev_ang": 1.3385
+      },
+      "test_ood_extreme": {
+        "n": 500,
+        "e_mean_mev": 877.15,
+        "e_std_mev": 113.08,
+        "e_max_mev": 1571.69,
+        "force_rms_ev_ang": 1.5022
+      }
+    }
+  }
+}

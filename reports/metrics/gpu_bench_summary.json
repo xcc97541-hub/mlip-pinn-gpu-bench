@@ -1,0 +1,852 @@
+{
+  "hardware": {
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "device_name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "bf16_supported": true,
+    "cuda_version": "13.0",
+    "compute_capability": "8.9"
+  },
+  "mlip": {
+    "n_atoms": 21,
+    "batch_sizes": [
+      1,
+      16,
+      64,
+      256
+    ],
+    "modes": [
+      "fp32_eager",
+      "bf16_amp_eager",
+      "fp32_compile",
+      "bf16_amp_compile"
+    ],
+    "models": {
+      "conservative_autograd": {
+        "1": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.305,
+            "latency_median_ms": 10.6153,
+            "latency_p95_ms": 10.8155,
+            "latency_mean_ms": 10.6314,
+            "peak_vram_mb": 24.62,
+            "throughput_structs_per_s": 94.2,
+            "throughput_atoms_per_s": 1978.3,
+            "energy_drift_mae_mev": 0.0,
+            "force_drift_mae_mev_ang": 0.0,
+            "force_drift_max_mev_ang": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.265,
+            "latency_median_ms": 13.0196,
+            "latency_p95_ms": 13.3082,
+            "latency_mean_ms": 13.0443,
+            "peak_vram_mb": 24.24,
+            "throughput_structs_per_s": 76.8,
+            "throughput_atoms_per_s": 1613.0,
+            "energy_drift_mae_mev": 6.83841,
+            "force_drift_mae_mev_ang": 4.19714,
+            "force_drift_max_mev_ang": 21.1673,
+            "speedup_vs_fp32_eager": 0.815
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 26.512,
+            "latency_median_ms": 4.5384,
+            "latency_p95_ms": 4.611,
+            "latency_mean_ms": 4.539,
+            "peak_vram_mb": 23.07,
+            "throughput_structs_per_s": 220.3,
+            "throughput_atoms_per_s": 4627.2,
+            "energy_drift_mae_mev": 0.00039,
+            "force_drift_mae_mev_ang": 0.00071,
+            "force_drift_max_mev_ang": 0.0029,
+            "speedup_vs_fp32_eager": 2.339
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 25.612,
+            "latency_median_ms": 5.2306,
+            "latency_p95_ms": 5.4,
+            "latency_mean_ms": 5.2289,
+            "peak_vram_mb": 22.61,
+            "throughput_structs_per_s": 191.2,
+            "throughput_atoms_per_s": 4014.8,
+            "energy_drift_mae_mev": 4.25968,
+            "force_drift_mae_mev_ang": 4.19215,
+            "force_drift_max_mev_ang": 17.0455,
+            "speedup_vs_fp32_eager": 2.029
+          }
+        },
+        "16": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.016,
+            "latency_median_ms": 10.6097,
+            "latency_p95_ms": 10.853,
+            "latency_mean_ms": 10.6295,
+            "peak_vram_mb": 120.5,
+            "throughput_structs_per_s": 1508.1,
+            "throughput_atoms_per_s": 31669.1,
+            "energy_drift_mae_mev": 0.0,
+            "force_drift_mae_mev_ang": 0.0,
+            "force_drift_max_mev_ang": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.015,
+            "latency_median_ms": 13.3412,
+            "latency_p95_ms": 13.7373,
+            "latency_mean_ms": 13.424,
+            "peak_vram_mb": 97.82,
+            "throughput_structs_per_s": 1199.3,
+            "throughput_atoms_per_s": 25185.1,
+            "energy_drift_mae_mev": 10.44928,
+            "force_drift_mae_mev_ang": 4.1762,
+            "force_drift_max_mev_ang": 28.8112,
+            "speedup_vs_fp32_eager": 0.795
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 29.486,
+            "latency_median_ms": 4.6049,
+            "latency_p95_ms": 4.7609,
+            "latency_mean_ms": 4.6324,
+            "peak_vram_mb": 93.38,
+            "throughput_structs_per_s": 3474.6,
+            "throughput_atoms_per_s": 72965.8,
+            "energy_drift_mae_mev": 0.00041,
+            "force_drift_mae_mev_ang": 0.00062,
+            "force_drift_max_mev_ang": 0.0074,
+            "speedup_vs_fp32_eager": 2.304
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 34.601,
+            "latency_median_ms": 5.4717,
+            "latency_p95_ms": 5.815,
+            "latency_mean_ms": 5.5209,
+            "peak_vram_mb": 70.67,
+            "throughput_structs_per_s": 2924.1,
+            "throughput_atoms_per_s": 61406.9,
+            "energy_drift_mae_mev": 10.2797,
+            "force_drift_mae_mev_ang": 4.08554,
+            "force_drift_max_mev_ang": 35.3179,
+            "speedup_vs_fp32_eager": 1.939
+          }
+        },
+        "64": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.018,
+            "latency_median_ms": 17.1955,
+            "latency_p95_ms": 17.6268,
+            "latency_mean_ms": 17.2585,
+            "peak_vram_mb": 430.82,
+            "throughput_structs_per_s": 3721.9,
+            "throughput_atoms_per_s": 78160.0,
+            "energy_drift_mae_mev": 0.0,
+            "force_drift_mae_mev_ang": 0.0,
+            "force_drift_max_mev_ang": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.024,
+            "latency_median_ms": 14.5188,
+            "latency_p95_ms": 14.804,
+            "latency_mean_ms": 14.5564,
+            "peak_vram_mb": 337.15,
+            "throughput_structs_per_s": 4408.1,
+            "throughput_atoms_per_s": 92569.6,
+            "energy_drift_mae_mev": 10.16424,
+            "force_drift_mae_mev_ang": 4.23336,
+            "force_drift_max_mev_ang": 34.1625,
+            "speedup_vs_fp32_eager": 1.184
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 0.014,
+            "latency_median_ms": 15.595,
+            "latency_p95_ms": 15.8884,
+            "latency_mean_ms": 15.6115,
+            "peak_vram_mb": 320.89,
+            "throughput_structs_per_s": 4103.9,
+            "throughput_atoms_per_s": 86181.5,
+            "energy_drift_mae_mev": 0.00046,
+            "force_drift_mae_mev_ang": 0.00061,
+            "force_drift_max_mev_ang": 0.007,
+            "speedup_vs_fp32_eager": 1.103
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 0.008,
+            "latency_median_ms": 6.8137,
+            "latency_p95_ms": 7.203,
+            "latency_mean_ms": 6.8642,
+            "peak_vram_mb": 223.63,
+            "throughput_structs_per_s": 9392.8,
+            "throughput_atoms_per_s": 197249.7,
+            "energy_drift_mae_mev": 10.0156,
+            "force_drift_mae_mev_ang": 4.1428,
+            "force_drift_max_mev_ang": 27.6874,
+            "speedup_vs_fp32_eager": 2.524
+          }
+        },
+        "256": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.07,
+            "latency_median_ms": 70.3846,
+            "latency_p95_ms": 71.1984,
+            "latency_mean_ms": 70.4287,
+            "peak_vram_mb": 1653.66,
+            "throughput_structs_per_s": 3637.2,
+            "throughput_atoms_per_s": 76380.3,
+            "energy_drift_mae_mev": 0.0,
+            "force_drift_mae_mev_ang": 0.0,
+            "force_drift_max_mev_ang": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.05,
+            "latency_median_ms": 50.1345,
+            "latency_p95_ms": 50.5178,
+            "latency_mean_ms": 50.1581,
+            "peak_vram_mb": 1276.62,
+            "throughput_structs_per_s": 5106.3,
+            "throughput_atoms_per_s": 107231.5,
+            "energy_drift_mae_mev": 9.64236,
+            "force_drift_mae_mev_ang": 4.22567,
+            "force_drift_max_mev_ang": 36.4417,
+            "speedup_vs_fp32_eager": 1.404
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 0.061,
+            "latency_median_ms": 62.6314,
+            "latency_p95_ms": 63.521,
+            "latency_mean_ms": 62.7354,
+            "peak_vram_mb": 1211.48,
+            "throughput_structs_per_s": 4087.4,
+            "throughput_atoms_per_s": 85835.5,
+            "energy_drift_mae_mev": 0.00042,
+            "force_drift_mae_mev_ang": 0.00061,
+            "force_drift_max_mev_ang": 0.0091,
+            "speedup_vs_fp32_eager": 1.124
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 0.029,
+            "latency_median_ms": 27.9055,
+            "latency_p95_ms": 28.086,
+            "latency_mean_ms": 27.9166,
+            "peak_vram_mb": 826.69,
+            "throughput_structs_per_s": 9173.8,
+            "throughput_atoms_per_s": 192650.2,
+            "energy_drift_mae_mev": 9.80225,
+            "force_drift_mae_mev_ang": 4.13963,
+            "force_drift_max_mev_ang": 37.6163,
+            "speedup_vs_fp32_eager": 2.522
+          }
+        }
+      },
+      "direct_force_head": {
+        "1": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.005,
+            "latency_median_ms": 3.9101,
+            "latency_p95_ms": 3.995,
+            "latency_mean_ms": 3.9231,
+            "peak_vram_mb": 20.25,
+            "throughput_structs_per_s": 255.7,
+            "throughput_atoms_per_s": 5370.7,
+            "energy_drift_mae_mev": 0.0,
+            "force_drift_mae_mev_ang": 0.0,
+            "force_drift_max_mev_ang": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 5.3852,
+            "latency_p95_ms": 5.5101,
+            "latency_mean_ms": 5.4045,
+            "peak_vram_mb": 21.18,
+            "throughput_structs_per_s": 185.7,
+            "throughput_atoms_per_s": 3899.6,
+            "energy_drift_mae_mev": 3.65296,
+            "force_drift_mae_mev_ang": 4.77429,
+            "force_drift_max_mev_ang": 22.9731,
+            "speedup_vs_fp32_eager": 0.726
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 4.855,
+            "latency_median_ms": 1.3916,
+            "latency_p95_ms": 1.4376,
+            "latency_mean_ms": 1.3965,
+            "peak_vram_mb": 19.5,
+            "throughput_structs_per_s": 718.6,
+            "throughput_atoms_per_s": 15090.5,
+            "energy_drift_mae_mev": 0.00019,
+            "force_drift_mae_mev_ang": 0.00081,
+            "force_drift_max_mev_ang": 0.0048,
+            "speedup_vs_fp32_eager": 2.81
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 8.225,
+            "latency_median_ms": 1.983,
+            "latency_p95_ms": 2.0147,
+            "latency_mean_ms": 1.9881,
+            "peak_vram_mb": 19.14,
+            "throughput_structs_per_s": 504.3,
+            "throughput_atoms_per_s": 10590.0,
+            "energy_drift_mae_mev": 5.13306,
+            "force_drift_mae_mev_ang": 5.0997,
+            "force_drift_max_mev_ang": 25.6686,
+            "speedup_vs_fp32_eager": 1.972
+          }
+        },
+        "16": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.005,
+            "latency_median_ms": 3.9875,
+            "latency_p95_ms": 4.0455,
+            "latency_mean_ms": 4.0029,
+            "peak_vram_mb": 46.09,
+            "throughput_structs_per_s": 4012.5,
+            "throughput_atoms_per_s": 84263.3,
+            "energy_drift_mae_mev": 0.0,
+            "force_drift_mae_mev_ang": 0.0,
+            "force_drift_max_mev_ang": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 5.4676,
+            "latency_p95_ms": 5.537,
+            "latency_mean_ms": 5.4763,
+            "peak_vram_mb": 46.48,
+            "throughput_structs_per_s": 2926.3,
+            "throughput_atoms_per_s": 61452.9,
+            "energy_drift_mae_mev": 3.60548,
+            "force_drift_mae_mev_ang": 5.84255,
+            "force_drift_max_mev_ang": 41.3142,
+            "speedup_vs_fp32_eager": 0.729
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 9.513,
+            "latency_median_ms": 1.388,
+            "latency_p95_ms": 1.4454,
+            "latency_mean_ms": 1.3994,
+            "peak_vram_mb": 36.2,
+            "throughput_structs_per_s": 11527.4,
+            "throughput_atoms_per_s": 242074.9,
+            "energy_drift_mae_mev": 0.00033,
+            "force_drift_mae_mev_ang": 0.00065,
+            "force_drift_max_mev_ang": 0.0083,
+            "speedup_vs_fp32_eager": 2.873
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 12.583,
+            "latency_median_ms": 2.0076,
+            "latency_p95_ms": 2.042,
+            "latency_mean_ms": 2.0074,
+            "peak_vram_mb": 28.07,
+            "throughput_structs_per_s": 7969.7,
+            "throughput_atoms_per_s": 167364.0,
+            "energy_drift_mae_mev": 4.23723,
+            "force_drift_mae_mev_ang": 5.8049,
+            "force_drift_max_mev_ang": 34.7473,
+            "speedup_vs_fp32_eager": 1.986
+          }
+        },
+        "64": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.007,
+            "latency_median_ms": 7.4076,
+            "latency_p95_ms": 7.538,
+            "latency_mean_ms": 7.4228,
+            "peak_vram_mb": 129.44,
+            "throughput_structs_per_s": 8639.8,
+            "throughput_atoms_per_s": 181435.3,
+            "energy_drift_mae_mev": 0.0,
+            "force_drift_mae_mev_ang": 0.0,
+            "force_drift_max_mev_ang": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 5.5301,
+            "latency_p95_ms": 6.0607,
+            "latency_mean_ms": 5.579,
+            "peak_vram_mb": 128.15,
+            "throughput_structs_per_s": 11573.0,
+            "throughput_atoms_per_s": 243033.6,
+            "energy_drift_mae_mev": 3.79444,
+            "force_drift_mae_mev_ang": 5.96448,
+            "force_drift_max_mev_ang": 51.0182,
+            "speedup_vs_fp32_eager": 1.34
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 0.005,
+            "latency_median_ms": 5.0673,
+            "latency_p95_ms": 5.1246,
+            "latency_mean_ms": 5.0349,
+            "peak_vram_mb": 89.49,
+            "throughput_structs_per_s": 12630.0,
+            "throughput_atoms_per_s": 265230.0,
+            "energy_drift_mae_mev": 0.00027,
+            "force_drift_mae_mev_ang": 0.00062,
+            "force_drift_max_mev_ang": 0.008,
+            "speedup_vs_fp32_eager": 1.462
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 0.002,
+            "latency_median_ms": 1.9927,
+            "latency_p95_ms": 2.0454,
+            "latency_mean_ms": 1.9996,
+            "peak_vram_mb": 56.84,
+            "throughput_structs_per_s": 32117.2,
+            "throughput_atoms_per_s": 674461.8,
+            "energy_drift_mae_mev": 3.54485,
+            "force_drift_mae_mev_ang": 5.95658,
+            "force_drift_max_mev_ang": 51.0182,
+            "speedup_vs_fp32_eager": 3.717
+          }
+        },
+        "256": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.026,
+            "latency_median_ms": 28.0771,
+            "latency_p95_ms": 28.7188,
+            "latency_mean_ms": 28.1279,
+            "peak_vram_mb": 458.83,
+            "throughput_structs_per_s": 9117.8,
+            "throughput_atoms_per_s": 191472.8,
+            "energy_drift_mae_mev": 0.0,
+            "force_drift_mae_mev_ang": 0.0,
+            "force_drift_max_mev_ang": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.018,
+            "latency_median_ms": 17.8637,
+            "latency_p95_ms": 18.0106,
+            "latency_mean_ms": 17.878,
+            "peak_vram_mb": 450.31,
+            "throughput_structs_per_s": 14330.7,
+            "throughput_atoms_per_s": 300945.5,
+            "energy_drift_mae_mev": 3.70653,
+            "force_drift_mae_mev_ang": 5.9335,
+            "force_drift_max_mev_ang": 58.8474,
+            "speedup_vs_fp32_eager": 1.572
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 0.022,
+            "latency_median_ms": 22.0503,
+            "latency_p95_ms": 22.2394,
+            "latency_mean_ms": 22.054,
+            "peak_vram_mb": 299.01,
+            "throughput_structs_per_s": 11609.8,
+            "throughput_atoms_per_s": 243806.2,
+            "energy_drift_mae_mev": 0.0003,
+            "force_drift_mae_mev_ang": 0.00061,
+            "force_drift_max_mev_ang": 0.0093,
+            "speedup_vs_fp32_eager": 1.273
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 6.5807,
+            "latency_p95_ms": 6.7253,
+            "latency_mean_ms": 6.6027,
+            "peak_vram_mb": 172.09,
+            "throughput_structs_per_s": 38901.6,
+            "throughput_atoms_per_s": 816934.4,
+            "energy_drift_mae_mev": 3.49236,
+            "force_drift_mae_mev_ang": 5.88314,
+            "force_drift_max_mev_ang": 50.8347,
+            "speedup_vs_fp32_eager": 4.267
+          }
+        }
+      }
+    }
+  },
+  "pinn": {
+    "batch_sizes": [
+      256,
+      4096,
+      16384,
+      65536
+    ],
+    "modes": [
+      "fp32_eager",
+      "bf16_amp_eager",
+      "fp32_compile",
+      "bf16_amp_compile"
+    ],
+    "workloads": {
+      "field_forward": {
+        "256": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.005,
+            "latency_median_ms": 0.4413,
+            "latency_p95_ms": 0.4539,
+            "latency_mean_ms": 0.4404,
+            "peak_vram_mb": 16.7,
+            "throughput_points_per_s": 580104.2,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.7158,
+            "latency_p95_ms": 0.7323,
+            "latency_mean_ms": 0.7161,
+            "peak_vram_mb": 16.67,
+            "throughput_points_per_s": 357641.8,
+            "numeric_drift_mae": 0.04161,
+            "numeric_drift_rel_pct": 0.5792,
+            "speedup_vs_fp32_eager": 0.617
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 0.864,
+            "latency_median_ms": 0.3502,
+            "latency_p95_ms": 0.3646,
+            "latency_mean_ms": 0.3501,
+            "peak_vram_mb": 16.7,
+            "throughput_points_per_s": 731010.9,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.26
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 1.07,
+            "latency_median_ms": 0.5642,
+            "latency_p95_ms": 0.6073,
+            "latency_mean_ms": 0.563,
+            "peak_vram_mb": 16.61,
+            "throughput_points_per_s": 453739.8,
+            "numeric_drift_mae": 0.04023,
+            "numeric_drift_rel_pct": 0.56,
+            "speedup_vs_fp32_eager": 0.782
+          }
+        },
+        "4096": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.4603,
+            "latency_p95_ms": 0.6102,
+            "latency_mean_ms": 0.4844,
+            "peak_vram_mb": 20.54,
+            "throughput_points_per_s": 8898544.4,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.7045,
+            "latency_p95_ms": 0.7431,
+            "latency_mean_ms": 0.7077,
+            "peak_vram_mb": 18.65,
+            "throughput_points_per_s": 5814052.5,
+            "numeric_drift_mae": 0.03865,
+            "numeric_drift_rel_pct": 0.5853,
+            "speedup_vs_fp32_eager": 0.653
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 1.497,
+            "latency_median_ms": 0.3892,
+            "latency_p95_ms": 0.4445,
+            "latency_mean_ms": 0.3999,
+            "peak_vram_mb": 20.55,
+            "throughput_points_per_s": 10524152.1,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.183
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 1.086,
+            "latency_median_ms": 0.5489,
+            "latency_p95_ms": 0.5704,
+            "latency_mean_ms": 0.5516,
+            "peak_vram_mb": 18.58,
+            "throughput_points_per_s": 7462197.1,
+            "numeric_drift_mae": 0.03777,
+            "numeric_drift_rel_pct": 0.5719,
+            "speedup_vs_fp32_eager": 0.839
+          }
+        },
+        "16384": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.4357,
+            "latency_p95_ms": 0.4554,
+            "latency_mean_ms": 0.4367,
+            "peak_vram_mb": 32.83,
+            "throughput_points_per_s": 37603855.9,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.7363,
+            "latency_p95_ms": 0.7801,
+            "latency_mean_ms": 0.7394,
+            "peak_vram_mb": 24.98,
+            "throughput_points_per_s": 22251799.5,
+            "numeric_drift_mae": 0.03903,
+            "numeric_drift_rel_pct": 0.5892,
+            "speedup_vs_fp32_eager": 0.592
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.4424,
+            "latency_p95_ms": 0.4557,
+            "latency_mean_ms": 0.4437,
+            "peak_vram_mb": 32.88,
+            "throughput_points_per_s": 37034358.0,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 0.985
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.5494,
+            "latency_p95_ms": 0.579,
+            "latency_mean_ms": 0.5573,
+            "peak_vram_mb": 24.91,
+            "throughput_points_per_s": 29821623.6,
+            "numeric_drift_mae": 0.03777,
+            "numeric_drift_rel_pct": 0.5701,
+            "speedup_vs_fp32_eager": 0.793
+          }
+        },
+        "65536": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.002,
+            "latency_median_ms": 1.9451,
+            "latency_p95_ms": 2.1648,
+            "latency_mean_ms": 2.0083,
+            "peak_vram_mb": 82.01,
+            "throughput_points_per_s": 33692869.3,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.7163,
+            "latency_p95_ms": 0.745,
+            "latency_mean_ms": 0.7151,
+            "peak_vram_mb": 50.29,
+            "throughput_points_per_s": 91492391.5,
+            "numeric_drift_mae": 0.0397,
+            "numeric_drift_rel_pct": 0.5931,
+            "speedup_vs_fp32_eager": 2.715
+          },
+          "fp32_compile": {
+            "status": "ok",
+            "first_call_s": 0.002,
+            "latency_median_ms": 1.8115,
+            "latency_p95_ms": 1.8384,
+            "latency_mean_ms": 1.8114,
+            "peak_vram_mb": 82.19,
+            "throughput_points_per_s": 36177753.2,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.074
+          },
+          "bf16_amp_compile": {
+            "status": "ok",
+            "first_call_s": 0.001,
+            "latency_median_ms": 0.6441,
+            "latency_p95_ms": 0.6605,
+            "latency_mean_ms": 0.6405,
+            "peak_vram_mb": 50.22,
+            "throughput_points_per_s": 101748175.7,
+            "numeric_drift_mae": 0.03836,
+            "numeric_drift_rel_pct": 0.5729,
+            "speedup_vs_fp32_eager": 3.02
+          }
+        }
+      },
+      "laplacian_pde_residual": {
+        "256": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.014,
+            "latency_median_ms": 4.9188,
+            "latency_p95_ms": 5.0694,
+            "latency_mean_ms": 4.9355,
+            "peak_vram_mb": 19.22,
+            "throughput_points_per_s": 52045.2,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 5.5547,
+            "latency_p95_ms": 5.7101,
+            "latency_mean_ms": 5.5698,
+            "peak_vram_mb": 17.82,
+            "throughput_points_per_s": 46087.1,
+            "numeric_drift_mae": 2.45628,
+            "numeric_drift_rel_pct": 1.9671,
+            "speedup_vs_fp32_eager": 0.886
+          },
+          "fp32_compile": {
+            "status": "runtime_error",
+            "error": "RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable"
+          },
+          "bf16_amp_compile": {
+            "status": "runtime_error",
+            "error": "RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable"
+          }
+        },
+        "4096": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 4.9183,
+            "latency_p95_ms": 5.135,
+            "latency_mean_ms": 4.9421,
+            "peak_vram_mb": 57.24,
+            "throughput_points_per_s": 832808.1,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 5.5194,
+            "latency_p95_ms": 5.6983,
+            "latency_mean_ms": 5.5387,
+            "peak_vram_mb": 37.37,
+            "throughput_points_per_s": 742109.6,
+            "numeric_drift_mae": 2.3317,
+            "numeric_drift_rel_pct": 2.3568,
+            "speedup_vs_fp32_eager": 0.891
+          },
+          "fp32_compile": {
+            "status": "runtime_error",
+            "error": "RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable"
+          },
+          "bf16_amp_compile": {
+            "status": "runtime_error",
+            "error": "RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable"
+          }
+        },
+        "16384": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 5.4666,
+            "latency_p95_ms": 5.5837,
+            "latency_mean_ms": 5.4824,
+            "peak_vram_mb": 190.83,
+            "throughput_points_per_s": 2997109.7,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.006,
+            "latency_median_ms": 5.5808,
+            "latency_p95_ms": 5.7434,
+            "latency_mean_ms": 5.571,
+            "peak_vram_mb": 111.07,
+            "throughput_points_per_s": 2935779.8,
+            "numeric_drift_mae": 2.32875,
+            "numeric_drift_rel_pct": 2.3682,
+            "speedup_vs_fp32_eager": 0.98
+          },
+          "fp32_compile": {
+            "status": "runtime_error",
+            "error": "RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable"
+          },
+          "bf16_amp_compile": {
+            "status": "runtime_error",
+            "error": "RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable"
+          }
+        },
+        "65536": {
+          "fp32_eager": {
+            "status": "ok",
+            "first_call_s": 0.027,
+            "latency_median_ms": 27.369,
+            "latency_p95_ms": 27.7517,
+            "latency_mean_ms": 27.4518,
+            "peak_vram_mb": 726.91,
+            "throughput_points_per_s": 2394534.0,
+            "numeric_drift_mae": 0.0,
+            "numeric_drift_rel_pct": 0.0,
+            "speedup_vs_fp32_eager": 1.0
+          },
+          "bf16_amp_eager": {
+            "status": "ok",
+            "first_call_s": 0.012,
+            "latency_median_ms": 11.221,
+            "latency_p95_ms": 11.4358,
+            "latency_mean_ms": 11.2558,
+            "peak_vram_mb": 407.57,
+            "throughput_points_per_s": 5840477.7,
+            "numeric_drift_mae": 2.32177,
+            "numeric_drift_rel_pct": 2.283,
+            "speedup_vs_fp32_eager": 2.439
+          },
+          "fp32_compile": {
+            "status": "runtime_error",
+            "error": "RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable"
+          },
+          "bf16_amp_compile": {
+            "status": "runtime_error",
+            "error": "RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable"
+          }
+        }
+      }
+    }
+  }
+}
