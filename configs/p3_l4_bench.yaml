@@ -1,0 +1,66 @@
+# P3 Verified GPU Experiment Configuration (NVIDIA L4 / A100)
+seed: 42
+data_dir: "data/md17"
+runs_dir: "runs/p3_l4_v1"
+reports_dir: "reports"
+
+mlip:
+  # Real DFT datasets from quantum-machine.org (MD17 PBE+vdW)
+  pretrain_molecule: "uracil"
+  target_molecule: "aspirin"
+  cutoff_ang: 5.0
+  hidden_dim: 128
+  n_rbf: 24
+  n_interactions: 3
+  # Energy-stratified split: ID is <= 80th percentile DFT energy; OOD tail is 80-95th; OOD extreme is >99th
+  id_energy_quantile: 0.80
+  ood_mild_quantiles: [0.80, 0.95]
+  ood_extreme_quantile: 0.99
+  # Split sizes (real DFT frames)
+  uracil_pretrain_train: 3000
+  uracil_pretrain_val: 500
+  aspirin_full_train: 2000
+  aspirin_low_data_train: 200
+  aspirin_val: 400
+  aspirin_test_id: 1000
+  aspirin_test_ood_mild: 1000
+  aspirin_test_ood_extreme: 500
+  # Training hyperparameters
+  batch_size: 32
+  lr_pretrain: 1.5e-3
+  lr_full: 1.2e-3
+  lr_finetune: 6.0e-4
+  weight_decay: 1.0e-6
+  energy_weight: 1.0
+  force_weight: 50.0
+  grad_clip_norm: 10.0
+  epochs_pretrain: 70
+  epochs_full: 110
+  epochs_low_data: 140
+  # Physics conservation & NVE MD verification
+  nve_steps: 500
+  nve_dt_fs: 0.5
+  nve_init_temp_k: 300.0
+  curl_loop_delta_ang: 0.04
+  fd_eps_ang: 1.0e-3
+  bond_stretch_factors: [0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.20, 1.35]
+
+pinn:
+  # 2D Semiconductor Silicon Die Multi-Hotspot Steady-State Heat Equation (-k * Laplacian(T) = Q(x,y))
+  nx_fd: 81
+  ny_fd: 81
+  k_si_w_mk: 148.0
+  t_sink_k: 300.0
+  hidden_dim: 128
+  n_layers: 5
+  n_collocation: 4096
+  n_boundary: 512
+  epochs: 2500
+  lr: 2.0e-3
+  bc_weight_soft: 25.0
+
+gpu_bench:
+  batch_sizes: [1, 16, 64, 256]
+  warmup_iters: 12
+  bench_iters: 40
+  pinn_batch_sizes: [256, 4096, 16384, 65536]
